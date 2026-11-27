@@ -3097,5 +3097,38 @@ window.bkClear=function(){K.forEach(function(k){document.cookie='bk_'+k+'=;max-a
   window.lvAuth={showAuth};
 })();
 </script>
+<style>
+#lv-wa{position:fixed;right:12px;bottom:12px;z-index:100001;background:#16a34a;color:#fff;border:2px solid #fff;border-radius:999px;padding:10px 16px;font:800 .95rem Cairo,Tajawal,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.45);display:none;cursor:pointer}
+#lv-welcome{position:fixed;inset:0;height:100dvh;z-index:2147483000;background:linear-gradient(160deg,#0f172a,#4c1d95 60%,#be185d);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:22px 20px;overflow-y:auto;text-align:center;direction:rtl;font-family:Cairo,Tajawal,sans-serif}
+#lv-welcome::before,#lv-welcome::after{content:'';margin:auto}#lv-welcome>*{flex-shrink:0}
+#lv-welcome h1{font-size:2rem;font-weight:900;margin:0 0 14px}#lv-welcome p{font-size:1.15rem;line-height:1.9;margin:6px 0;max-width:460px;font-weight:700}
+#lv-welcome .sig{margin-top:14px;font-size:1.2rem;color:#fde047;font-weight:900}
+#lv-welcome button{margin-top:22px;background:#f59e0b;color:#111;border:0;border-radius:16px;padding:14px 38px;font:900 1.3rem Cairo,Tajawal,sans-serif;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+</style>
+<script>
+(function(){
+  function gname(){ return (document.title||'').replace('قلعة العلوم المرعبة - ','').trim(); }
+  function mk(){
+    var b=document.createElement('button'); b.id='lv-wa'; b.type='button'; b.textContent='💬 تواصل مع مستر محمد';
+    b.onclick=function(){ var n=''; try{ n=(localStorage.getItem('auth_name')||localStorage.getItem('stu_name')||'').trim(); }catch(e){}
+      var t='السلام عليكم يا مستر محمد 👋\\n'+(n?('أنا '+n+'\\n'):'')+'من لعبة قلعة العلوم - '+gname()+'\\nعندي سؤال: ';
+      window.open('https://wa.me/201151660774?text='+encodeURIComponent(t),'_blank'); };
+    document.body.appendChild(b);
+    setInterval(function(){
+      var g=document.getElementById('gates-screen'), m=document.getElementById('msg-modal'), au=document.getElementById('au-step1'), hall=document.getElementById('hall-ov');
+      var mapOn=g&&!g.classList.contains('hidden'), modOn=m&&!m.classList.contains('hidden')&&getComputedStyle(m).display!=='none';
+      b.style.display=((mapOn||modOn)&&!au&&!hall)?'block':'none'; },800);
+  }
+  function welcome(){
+    try{ if(sessionStorage.getItem('lv_welcome')) return; }catch(e){}
+    var w=document.createElement('div'); w.id='lv-welcome';
+    w.innerHTML='<h1>أهلاً يا بطل! 🌟</h1><p>هدفنا مش إنك تنجح وبس، هدفنا تتعلم وتحب العلوم وتجرب وتكتشف بنفسك.</p><p>كل سؤال بتسأله وكل فكرة بتجربها بتخليك عالِم صغير جواك.</p><p>استمتع، اسأل، وماتخافش تغلط، لأن الغلط أول خطوة للفهم.</p><p>يلا نبدأ المغامرة! 🚀</p><div class="sig">مستر محمد شاهين</div><button type="button" id="lv-wgo">يلا نبدأ</button>';
+    document.body.appendChild(w);
+    document.getElementById('lv-wgo').onclick=function(){ try{ sessionStorage.setItem('lv_welcome','1'); }catch(e){} w.remove(); };
+  }
+  function init(){ mk(); welcome(); }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
+})();
+</script>
 </body>
 </html>
