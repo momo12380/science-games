@@ -2550,7 +2550,7 @@ window.bkClear=function(){K.forEach(function(k){document.cookie='bk_'+k+'=;max-a
   function mk(){
     var b=document.createElement('button'); b.id='lv-wa'; b.type='button'; b.textContent='💬 تواصل مع مستر محمد';
     b.onclick=function(){ var n=''; try{ n=(localStorage.getItem('auth_name')||localStorage.getItem('stu_name')||'').trim(); }catch(e){}
-      var t='السلام عليكم يا مستر محمد 👋\\n'+(n?('أنا '+n+'\\n'):'')+'من لعبة قلعة العلوم - '+gname()+'\\nعندي سؤال: ';
+      var t='السلام عليكم يا مستر محمد 👋\n'+(n?('أنا '+n+'\n'):'')+'من لعبة قلعة العلوم - '+gname()+'\nعندي سؤال: ';
       window.open('https://wa.me/201151660774?text='+encodeURIComponent(t),'_blank'); };
     document.body.appendChild(b);
     setInterval(function(){
