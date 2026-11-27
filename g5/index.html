@@ -150,7 +150,7 @@ window.bkClear=function(){K.forEach(function(k){document.cookie='bk_'+k+'=;max-a
         #gates-screen { overflow-y: auto; justify-content: flex-start; }
         #gates-screen h2 { margin-top: 1.5rem; }
     </style>
-</head>
+<style>.lvsp{display:inline-block;width:20px;height:20px;border:3px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:lvspin .8s linear infinite;vertical-align:middle;margin-inline-end:8px}@keyframes lvspin{to{transform:rotate(360deg)}}</style><link rel="preconnect" href="https://script.google.com"><link rel="preconnect" href="https://accounts.google.com"></head>
 <body class="w-screen flex flex-col items-center justify-center castle-bg text-white overflow-hidden">
 
     <button id="mute-btn" aria-label="كتم الصوت" title="كتم / تشغيل الصوت">🔊</button>
@@ -2409,7 +2409,7 @@ window.bkClear=function(){K.forEach(function(k){document.cookie='bk_'+k+'=;max-a
   let pending=null;
   let pinMode=false, pinPhone='';
   async function onCred(r,pre){
-    if(!$('au-step1')) return; $('au-err1').textContent='⏳ ثانية واحدة...';
+    if(!$('au-step1')) return; $('au-err1').innerHTML='<span class="lvsp"></span>ثواني ونبدأ المغامرة...';
     const j=pre||await api({action:'login',idToken:r.credential,grade:GRADE});
     if(!j.ok){ $('au-err1').textContent= j.error==='net'?'مفيش اتصال بالنت':'تعذّر تسجيل الدخول، جرّب تاني'; return; }
     myEmail=j.email; try{localStorage.setItem('auth_email',myEmail); if(j.session) localStorage.setItem('auth_sess',j.session);}catch(e){}
@@ -2481,9 +2481,15 @@ window.bkClear=function(){K.forEach(function(k){document.cookie='bk_'+k+'=;max-a
   let hallTimer=null;
   async function loadHall(){
     const b=$('hall-body'); if(!b){ clearInterval(hallTimer); return; }
+    const HC='hall_cache_'+GRADE; let cj=null; try{ cj=JSON.parse(localStorage.getItem(HC)||'null'); }catch(e){}
+    if(cj&&cj.ok&&cj.top&&cj.top.length&&!b.dataset.shown){ b.dataset.shown='1'; renderHall(b,cj); }
     let j; try{ const r=await fetch(API+'?action=honor&grade='+GRADE+'&_='+Date.now()); j=await r.json(); }catch(e){ j={ok:false}; }
     if(!$('hall-body')) return;
-    if(!j.ok){ b.textContent='مش قادر أحمّل اللوحة دلوقتي، جرّب بعد شوية'; return; }
+    if(!j.ok){ if(!b.dataset.shown) b.textContent='مش قادر أحمّل اللوحة دلوقتي، جرّب بعد شوية'; return; }
+    try{ localStorage.setItem(HC,JSON.stringify(j)); }catch(e){}
+    renderHall(b,j); b.dataset.shown='1';
+  }
+  function renderHall(b,j){
     if(!j.top.length){ b.textContent='لسه مفيش أبطال. كن أول واحد! 🌟'; return; }
     const M=['🥇','🥈','🥉']; let h='';
     j.top.forEach((r,i)=>{ h+='<div style="display:flex;align-items:center;gap:10px;padding:10px 14px;margin:6px 0;border-radius:16px;background:rgba(255,255,255,.12);font-weight:800"><span style="font-size:1.5rem;width:36px">'+(M[i]||('#'+(i+1)))+'</span><span style="flex:1;text-align:right">'+String(r.n).replace(/[<>&]/g,'')+'</span><span>⭐ '+r.s+'</span><span style="font-size:.8rem;opacity:.85">🔁 '+r.a+'</span></div>'; });
@@ -2491,7 +2497,7 @@ window.bkClear=function(){K.forEach(function(k){document.cookie='bk_'+k+'=;max-a
   }
   window.showHall=function(){
     let o=$('hall-ov'); if(o) o.remove(); o=document.createElement('div'); o.id='hall-ov';
-    o.innerHTML='<div style="font-size:2.6rem">🏅</div><h2 style="font-size:1.8rem;font-weight:900;color:#fde047">لوحة الشرف</h2><div id="hall-body" style="width:100%;max-width:420px;margin-top:8px">⏳ بنحمّل...</div><button class="auth-btn" style="max-width:420px;background:#7c3aed" onclick="document.getElementById(\'hall-ov\').remove()">رجوع</button>';
+    o.innerHTML='<div style="font-size:2.6rem">🏅</div><h2 style="font-size:1.8rem;font-weight:900;color:#fde047">لوحة الشرف</h2><div id="hall-body" style="width:100%;max-width:420px;margin-top:8px"><span class="lvsp"></span>ثواني ونجيب لك الأبطال...</div><button class="auth-btn" style="max-width:420px;background:#7c3aed" onclick="document.getElementById(\'hall-ov\').remove()">رجوع</button>';
     document.body.appendChild(o); loadHall(); clearInterval(hallTimer); hallTimer=setInterval(loadHall,30000);
   };
 
